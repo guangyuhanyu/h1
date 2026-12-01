@@ -166,6 +166,7 @@ const CATEGORIES = [
   { id:'nguam',    label:'Ngữ âm',            sub:'Luyện đọc pinyin', ico:'音', color:'#3F5B70', external:true, href:'luyen-doc-pinyin-rut-tham-cam.html' },
   { id:'baihoc',   label:'Bài học',           sub:'Bài giảng 15 bài HSK1',      ico:'课', color:'#9B2D24' },
   { id:'luyentap', label:'Luyện tập',         sub:'Bài tập ôn từng bài',        ico:'练', color:'#A2563E' },
+  { id:'chuhan',   label:'Nhận diện chữ Hán', sub:'Nhìn chữ – đọc đúng – hiểu nghĩa', ico:'字', color:'#49717E' },
   { id:'filenghe', label:'Audio sách bài tập', sub:'Luyện nghe theo từng bài',        ico:'听', color:'#4F6B57' },
   { id:'ontap',    label:'Ôn tập tổng hợp',   sub:'Ôn tập & thi thử',           ico:'复', color:'#8A6A33' },
 ];
@@ -174,6 +175,7 @@ const PRACTICE = ["Trắc nghiệm nghĩa · Điền Hán tự theo pinyin · G�
 const LESSONS = [
   ...TITLES.map((t,i)=>({n:i+1, hanzi:t, titleVi:`Bài ${i+1}`, category:'baihoc', desc:'Ngữ âm · Từ vựng · Ngữ pháp · Bài khóa · Tổng kết', href:`bai-giang-bai${i+1}.html`})),
   ...TITLES.map((t,i)=>({n:i+1, hanzi:t, titleVi:`Bài ${i+1}`, category:'luyentap', desc:PRACTICE[i], href:`on-tap-tu-vung-bai${i+1}.html`})),
+  ...TITLES.map((t,i)=>({n:i+1, hanzi:t, titleVi:`Bài ${i+1}`, category:'chuhan', desc:'Bộ thủ · Ghép bộ tạo chữ · Chữ dễ nhầm · Nghe – chọn chữ · Đọc câu không pinyin', href:`HSK1-Bai${i+1}-nhan-dien-chu-han.html`})),
   {"n": null, "hanzi": "综合复习 1–5", "titleVi": "Ôn tập tổng hợp Bài 1-5", "category": "ontap", "desc": "92 từ vựng + 11 điểm ngữ pháp · Flashcard tra cứu, tìm kiếm không dấu · Rút ngẫu nhiên 5 từ / 3 điểm ngữ pháp", "href": "on-tap-tong-hop-bai1-5.html"},
   {"n": null, "hanzi": "综合复习 6–10", "titleVi": "Ôn tập tổng hợp Bài 6-10", "category": "ontap", "desc": "120 từ vựng + 15 điểm ngữ pháp · Flashcard tra cứu, tìm kiếm không dấu · Rút ngẫu nhiên 5 từ / 3 điểm ngữ pháp", "href": "on-tap-tong-hop-bai6-10.html"},
   {"n": null, "hanzi": "综合复习 11–15", "titleVi": "Ôn tập tổng hợp Bài 11-15", "category": "ontap", "desc": "117 từ vựng + 13 điểm ngữ pháp · Flashcard tra cứu, tìm kiếm không dấu · Rút ngẫu nhiên 5 từ / 3 điểm ngữ pháp", "href": "on-tap-tong-hop-bai11-15.html"},
@@ -217,7 +219,7 @@ function renderHead(){
   $('#listHead').innerHTML=`<span class="cat-ico" style="background:${c.color}">${c.ico}</span><h2>${i+1}. ${c.label}<small>${c.sub}</small></h2>`;
 }
 
-const UNIT_OF=l=>{if(l.unit)return l.unit;if((l.category==='baihoc'||l.category==='luyentap')&&l.n>1)return 'L'+l.n;
+const UNIT_OF=l=>{if(l.unit)return l.unit;if((l.category==='baihoc'||l.category==='luyentap'||l.category==='chuhan')&&l.n>1)return 'L'+l.n;
   const m={'on-tap-tong-hop-bai1-5.html':'T1_5','on-tap-tong-hop-bai6-10.html':'T6_10','on-tap-tong-hop-bai11-15.html':'T11_15','on-tap-tong-hop-bai1-15.html':'T1_15','thi-thu-hsk1-de1.html':'EXAM','thi-thu-hsk1-de2.html':'EXAM'};return m[l.href]||null};
 async function unlockLinks(){for(const l of LESSONS){if(l.enc&&!l.href&&GY.key(l.unit)){try{l.href=await GY.decrypt(l.unit,l.enc)}catch(e){}}if(l.enc&&!GY.key(l.unit))l.href=''}}
 function renderMember(){
@@ -251,6 +253,7 @@ function renderResults(){
 function renderAll(){renderSidebar();renderHead();renderResults();app.classList.toggle('view-list',state.view==='list')}
 $('#backBtn').addEventListener('click',()=>{state.view='menu';app.classList.remove('view-list');scrollTo({top:0})});
 $('#searchInput').addEventListener('input',e=>{state.search=e.target.value;renderResults()});
+if(location.hash==='#chu'){state.category='chuhan';state.view='list'}
 renderMember();renderAll();
 const syncNow=async()=>{if(GY.rawSession()){await GY.refresh(false);}await unlockLinks();renderMember();renderAll()};
 syncNow();
