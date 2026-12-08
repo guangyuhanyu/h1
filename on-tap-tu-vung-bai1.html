@@ -518,10 +518,10 @@ $("#submitBtn").addEventListener("click",()=>{
   const c=counts(), n=WORDS.length, ns=SENTS.length;
   if(c.m<n||c.f<n||c.g<ns){$("#submitMsg").textContent="Bạn còn câu chưa làm! Đang đưa bạn tới câu đó…";["mcq","fill","type"].some(goUndone);return}
   $("#submitMsg").textContent=""; S.submitted=true;
-  const wrong=new Set(); let sm=0,sf=0;
-  $$("#mcq .q").forEach(q=>{const w=W(+q.dataset.id);const ok=S.mcq[w.id]===w.vi;if(ok)sm++;else wrong.add(w.id);
+  const wrong=new Set(),chiTiet=[]; let sm=0,sf=0,qm=0,qf=0;
+  $$("#mcq .q").forEach(q=>{const w=W(+q.dataset.id);const ok=S.mcq[w.id]===w.vi;qm++;if(ok)sm++;else{wrong.add(w.id);chiTiet.push(`Trắc nghiệm câu ${qm} (${w.han}): chọn “${S.mcq[w.id]||"(bỏ trống)"}” · đúng “${w.vi}”`)}
     $$(".opt",q).forEach(b=>{b.disabled=true;if(b.textContent===w.vi)b.classList.add("ok");else if(b.classList.contains("sel"))b.classList.add("bad")})});
-  $$("#fill .q").forEach(q=>{const w=W(+q.dataset.id);const got=S.fill[w.id].map(v=>v.c).join("");const ok=got===w.han;if(ok)sf++;else{wrong.add(w.id);q.insertAdjacentHTML("beforeend",`<div class="answer">Đáp án: <span class="han" style="font-size:22px">${w.han}</span></div>`)}
+  $$("#fill .q").forEach(q=>{const w=W(+q.dataset.id);const got=S.fill[w.id].map(v=>v.c).join("");const ok=got===w.han;qf++;if(ok)sf++;else{wrong.add(w.id);chiTiet.push(`Điền Hán tự câu ${qf} (${w.vi}): chọn “${got||"(bỏ trống)"}” · đúng “${w.han}”`);q.insertAdjacentHTML("beforeend",`<div class="answer">Đáp án: <span class="han" style="font-size:22px">${w.han}</span></div>`)}
     $$(".slot",q).forEach(s=>s.classList.add(ok?"ok":"bad"))});
   let sg=0; const wrongS=[];
   $$("#type .q").forEach(q=>{const s=SENTS[+q.dataset.k];const inp=$(".tin",q);inp.readOnly=true;const got=norm(inp.value),ans=norm(s.han);
@@ -529,7 +529,7 @@ $("#submitBtn").addEventListener("click",()=>{
       const d=got.split("").map((c,i)=>c===ans[i]?c:`<span class="x">${c}</span>`).join("");
       q.insertAdjacentHTML("beforeend",`<div class="answer">Bạn gõ: <span class="diff">${d||"—"}</span><br>Đáp án: <span class="han" style="font-size:24px">${s.han}</span></div>`)}});
   $$(".tile,.hint").forEach(b=>b.disabled=true);
-  S.wrongS=wrongS;
+  S.wrongS=wrongS;S.chiTiet=chiTiet;
   const total=sm+sf+sg, max=n*2+ns, pct=Math.round(total/max*100);
   $("#rWho").textContent=`Học viên: ${S.name}`;
   $("#rNum").innerHTML=`${total}<small>/${max}</small>`;
@@ -552,7 +552,7 @@ function renderFlash(ids){
 
 function sendResult(){
   const el=$("#sync");
-  const parts=S.wrong.map(id=>{const w=W(id);return `${w.han} (${plainPy(w.py)}): ${w.vi}`}).concat((S.wrongS||[]).map(o=>`Gõ câu ${o.s.han} → gõ: ${o.got||"(trống)"}`));
+  const parts=S.wrong.map(id=>{const w=W(id);return `${w.han} (${plainPy(w.py)}): ${w.vi}`}).concat((S.wrongS||[]).map(o=>`Gõ câu ${o.s.han} → gõ: ${o.got||"(trống)"}`)).concat(S.chiTiet||[]);
   const wrongText=parts.length?parts.join(" | "):"Không có — học viên làm đúng hết!";
   const fd=new FormData();
   fd.append(FORM_ENTRY.name,S.name);
