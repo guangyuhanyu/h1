@@ -133,7 +133,7 @@ a{color:inherit}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#2E2420;color:#fff;border-radius:14px;padding:12px 18px;font-size:15px;max-width:min(92vw,520px);text-align:center;transition:.25s;z-index:99}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
-<style id="gy-foot-h">.gyf-h{margin:28px auto 6px;padding:18px 12px 8px;border-top:1px solid var(--line,rgba(0,0,0,.12));display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:13.5px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--gray,#6b6b6b)}.gyf-h img{height:40px;width:auto;display:block}.gyf-h .cl{font-size:13px;opacity:.85}</style></head>
+<style id="gy-foot-h">footer.gyf{margin:34px -16px -60px;padding:0;color:#fff;background:linear-gradient(180deg,rgba(196,83,62,0) 0%,rgba(196,83,62,.82) 34%,rgba(196,83,62,.94) 100%);font:500 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}footer.gyf .gyf-in{max-width:1180px;margin:0 auto;padding:32px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}footer.gyf img{height:44px;width:auto;display:block}@media(max-width:560px){footer.gyf{margin:28px -12px -50px}footer.gyf .gyf-in{justify-content:center;text-align:center;padding:26px 14px 16px}footer.gyf span{font-size:12.5px}}@media print{footer.gyf{background:none;color:#333}}</style></head>
 <body>
 <div class="app">
   <header class="banner">
@@ -156,9 +156,9 @@ a{color:inherit}
       <div id="results"></div>
     </main>
   </div>
-  <footer class="gyf-h"><a href="https://guangyuhanyu.github.io/" title="Trang chủ Guangyu Hanyu"><img src="https://guangyuhanyu.github.io/lich-trong/logo-ngang-sang.webp" alt="Guangyu Hanyu" width="234" height="40"></a><span><button type="button" data-gy-mail>guangyuhanyu@gmail.com</button> · <button type="button" data-gy-zalo>Zalo 0358 840 411</button> · © Guangyu Hanyu</span><span class="cl">加油！Cố lên nhé!</span></footer>
 </div>
 
+<footer class="gyf"><div class="gyf-in"><a href="https://guangyuhanyu.github.io/" title="Trang chủ Guangyu Hanyu"><img src="https://guangyuhanyu.github.io/tai-nguyen/anh/logo-ngang-trang.png" alt="Guangyu Hanyu" width="131" height="44"></a><span><button type="button" data-gy-mail>guangyuhanyu@gmail.com</button> · <button type="button" data-gy-zalo>Zalo 0358 840 411</button> · © Guangyu Hanyu</span></div></footer>
 <script src="gy-config.js?v=3"></script>
 <script src="gy-auth.js?v=7"></script>
 <script>
@@ -261,5 +261,5 @@ syncNow();
 window.addEventListener('pageshow',e=>{if(e.persisted)syncNow()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
 </script>
-<script src="https://guangyuhanyu.github.io/tai-nguyen/js/gy-chan-trang.js?v=1" defer></script></body>
+<script src="https://guangyuhanyu.github.io/tai-nguyen/js/gy-chan-trang.js?v=2" defer></script></body>
 </html>
